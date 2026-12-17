@@ -4,7 +4,18 @@
 @media(max-width:1060px){main{grid-template-columns:70px 285px 1fr}aside{padding:18px 12px}.bar{padding:8px}.strip{padding:12px}.tools{gap:1px}.hide{display:none}}
 @media(max-width:800px){header{padding:0 10px;gap:3px;height:56px}h1{font-size:14px}main{display:flex;flex-direction:column;height:auto}.work{order:-1}.stage{height:33vh;flex:none;min-height:215px}.strip{display:none}.bar{min-height:0;gap:0}.bar button{font-size:12px;padding:6px}.tools{padding:3px}.tools input{width:67px}nav{display:flex;overflow:auto;padding:5px 6px;border-bottom:1px solid var(--line)}nav button{min-width:52px;padding:6px 3px;margin:0}aside{padding:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}.primary{font-size:12px}.mobile{display:none}}
 </style>
-<body><header><button class="mark" type="button" onclick="returnHome()"><svg width="56" height="40" viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+#startup{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;color:#575864;font-size:14px}
+#startup~*{visibility:hidden}
+#startup svg{width:84px;height:60px}
+#startup i{width:132px;height:4px;background:#ffe4e2;border-radius:4px;overflow:hidden}
+#startup i::after{content:"";display:block;width:45%;height:100%;border-radius:inherit;background:var(--r);animation:loadLibrary 1s ease-in-out infinite alternate}
+@keyframes loadLibrary{to{transform:translateX(123%)}}
+@media(prefers-reduced-motion:reduce){#startup i::after{animation:none;width:100%}}
+</style>
+<body>
+<div id="startup" role="status"><i aria-hidden="true"></i><span>Loading visual library…</span></div>
+<header><button class="mark" type="button" onclick="returnHome()"><svg width="56" height="40" viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path fill-rule="evenodd" clip-rule="evenodd" d="M53.0735 23.0775C52.9891 23.8373 52.8203 24.4283 52.6514 24.9348C52.3982 25.4414 52.2293 25.8635 51.8916 26.2012C51.6384 26.4544 51.3007 26.7077 50.963 26.961C50.5409 27.2142 50.1188 27.4675 49.5278 27.6363L47.6705 28.2273V32.364L42.3519 29.2404L41.5921 28.8183L40.7479 28.9027C39.9881 28.9871 39.1439 29.0715 38.2997 29.0715C36.0203 29.156 30.8705 29.2404 28.0002 29.2404C25.1298 29.2404 19.8956 29.156 17.6162 29.0715C15.5057 28.9027 13.564 28.7338 11.8755 28.565C9.68056 28.3117 8.07655 28.0584 6.81022 27.7208C6.13484 27.5519 5.54389 27.2987 5.12177 27.0454C4.69966 26.7921 4.36198 26.5389 4.10871 26.2012C3.77102 25.8635 3.51775 25.4414 3.34891 24.9348C3.18006 24.4283 3.01122 23.8373 2.9268 23.0775C2.67354 21.4735 2.67354 19.1097 2.67354 16.9992C2.67354 14.8886 2.67354 12.4404 2.9268 10.9208C3.01122 10.161 3.18006 9.57001 3.34891 9.06349C3.60218 8.55695 3.77102 8.13485 4.10871 7.71272C4.36197 7.37503 4.69966 7.12177 5.12177 6.86852C5.54389 6.61524 6.13484 6.36199 6.89464 6.19312C8.16098 5.85544 9.765 5.60218 11.96 5.34892C13.6484 5.09565 15.5901 4.9268 17.7007 4.84238C19.9801 4.75796 25.2142 4.67354 28.0846 4.67354C30.955 4.67354 36.1047 4.75796 38.3841 4.9268C40.4946 5.09565 42.4363 5.26448 44.1248 5.43333C46.3198 5.6866 47.9238 5.93987 49.1901 6.27755C49.8655 6.4464 50.4565 6.69966 50.8786 6.95293C51.3007 7.20619 51.6384 7.45946 51.8916 7.79714C52.2293 8.13485 52.4826 8.55695 52.6514 9.06349C52.8203 9.57001 52.9891 10.161 53.0735 10.9208C53.3268 12.4404 53.3268 14.8886 53.3268 16.9992C53.3268 19.1097 53.3268 21.4735 53.0735 23.0775Z" fill="white"/>
 <path d="M9.98891 10.0812H9.98216C9.17367 10.0729 8.5104 10.7196 8.49844 11.528C8.51194 12.3305 9.17353 12.9701 9.97596 12.9566L9.98216 12.9565C10.7759 12.9721 11.432 12.3412 11.4474 11.5475C11.4476 11.541 11.4477 11.5345 11.4477 11.528C11.4445 10.7256 10.7913 10.0778 9.98891 10.0812Z" fill="#FF4338"/>
 <path d="M46.1866 10.0812C45.3842 10.0741 44.7281 10.719 44.721 11.5213V11.528C44.7258 12.3219 45.3732 12.9615 46.1671 12.9567C46.1735 12.9567 46.18 12.9566 46.1866 12.9565C46.9891 12.9733 47.6533 12.3367 47.6702 11.5342L47.6703 11.528C47.6582 10.7196 46.9951 10.0729 46.1866 10.0812Z" fill="#FF4338"/>
@@ -17,6 +28,27 @@
 <path fill-rule="evenodd" clip-rule="evenodd" d="M55.7221 10.5528C55.6044 9.55325 55.3754 8.78176 55.1876 8.21811C54.9076 7.37825 54.4782 6.64617 53.9099 6.0389C53.3711 5.3766 52.7472 4.95646 52.2538 4.66042C51.5628 4.24576 50.7353 3.91019 49.8594 3.68914C48.5274 3.33541 46.9018 3.06246 44.4311 2.77738L44.4108 2.77513L44.3907 2.77302C42.7825 2.6122 40.8873 2.44505 38.5971 2.26184L38.5892 2.26114L38.5813 2.26058C36.1816 2.08287 30.8991 2 28.0844 2C25.1745 2 19.8841 2.0861 17.6016 2.17067L17.5975 2.17081L17.5937 2.17095C15.3772 2.2596 13.3639 2.43703 11.6085 2.69817C9.18315 2.97902 7.57591 3.2486 6.25807 3.596C5.3176 3.81043 4.47282 4.13996 3.74623 4.576C3.22366 4.88948 2.55504 5.34199 1.99617 6.07392C1.5542 6.63393 1.29644 7.16832 1.08862 7.59916C1.04684 7.68597 1.00392 7.77517 0.957624 7.86762L0.87264 8.03773L0.812413 8.21811C0.624578 8.78176 0.395654 9.55325 0.277886 10.5528C0 12.2882 0 14.7891 0 16.999C0 19.1705 0 21.6286 0.276618 23.4345C0.393968 24.4391 0.624014 25.2142 0.812413 25.7799C1.09242 26.6197 1.52184 27.3518 2.09016 27.9591C2.6289 28.6214 3.25278 29.0415 3.74622 29.3376C4.43721 29.7522 5.26471 30.0878 6.14058 30.3089C7.47262 30.6626 9.09817 30.9355 11.5689 31.2206L11.5892 31.2229L11.6093 31.225C13.2176 31.3858 15.1127 31.553 17.4029 31.7362L17.4599 31.7408L17.5172 31.7429C19.7997 31.8274 25.0901 31.9136 28 31.9136C30.9023 31.9136 36.0033 31.8301 38.351 31.7446C39.3183 31.7415 40.2368 31.649 41.0254 31.5615L50.3437 37.0342V30.1828C51.2307 29.9177 51.8688 29.5348 52.3383 29.2531L52.4565 29.1822L52.567 29.0995C52.9548 28.8087 53.3943 28.4788 53.7818 28.0912C54.3797 27.4935 54.686 26.8625 54.9321 26.3553C54.9674 26.2826 55.0037 26.2076 55.0424 26.1304L55.1274 25.9603L55.1876 25.7799C55.376 25.2142 55.606 24.4391 55.7234 23.4345C56 21.6286 56 19.1705 56 16.999C56 14.7891 56 12.2882 55.7221 10.5528ZM53.0735 23.0775C52.9891 23.8373 52.8203 24.4283 52.6514 24.9348C52.3982 25.4414 52.2293 25.8635 51.8916 26.2012C51.6384 26.4544 51.3007 26.7077 50.963 26.961C50.5409 27.2142 50.1188 27.4675 49.5278 27.6363L47.6705 28.2273V32.364L42.3519 29.2404L41.5921 28.8183L40.7479 28.9027C39.9881 28.9871 39.1439 29.0715 38.2997 29.0715C36.0203 29.156 30.8705 29.2404 28.0002 29.2404C25.1298 29.2404 19.8956 29.156 17.6162 29.0715C15.5057 28.9027 13.564 28.7338 11.8755 28.565C9.68056 28.3117 8.07655 28.0584 6.81022 27.7208C6.13484 27.5519 5.54389 27.2987 5.12177 27.0454C4.69966 26.7921 4.36198 26.5389 4.10871 26.2012C3.77102 25.8635 3.51775 25.4414 3.34891 24.9348C3.18006 24.4283 3.01122 23.8373 2.9268 23.0775C2.67354 21.4735 2.67354 19.1097 2.67354 16.9992C2.67354 14.8886 2.67354 12.4404 2.9268 10.9208C3.01122 10.161 3.18006 9.57001 3.34891 9.06349C3.60218 8.55695 3.77102 8.13485 4.10871 7.71272C4.36197 7.37503 4.69966 7.12177 5.12177 6.86852C5.54389 6.61524 6.13484 6.36199 6.89464 6.19312C8.16098 5.85544 9.765 5.60218 11.96 5.34892C13.6484 5.09565 15.5901 4.9268 17.7007 4.84238C19.9801 4.75796 25.2142 4.67354 28.0846 4.67354C30.955 4.67354 36.1047 4.75796 38.3841 4.9268C40.4946 5.09565 42.4363 5.26448 44.1248 5.43333C46.3198 5.6866 47.9238 5.93987 49.1901 6.27755C49.8655 6.4464 50.4565 6.69966 50.8786 6.95293C51.3007 7.20619 51.6384 7.45946 51.8916 7.79714C52.2293 8.13485 52.4826 8.55695 52.6514 9.06349C52.8203 9.57001 52.9891 10.161 53.0735 10.9208C53.3268 12.4404 53.3268 14.8886 53.3268 16.9992C53.3268 19.1097 53.3268 21.4735 53.0735 23.0775Z" fill="#FF4338"/>
 </svg>
 </button><div id="modes"></div><div class="editing"><button id="layersToggle" aria-controls="layerPanel" aria-expanded="false"></button><span id="history"></span></div><div class="push"></div><button id="help" aria-haspopup="dialog" onclick="startTour()"></button><div class="languagePicker"><button id="language" popovertarget="languageMenu" aria-haspopup="menu"></button></div><span class="headgroup"><button id="library"></button><button id="file"></button></span><button class="primary" id="export"></button></header>
+<script>
+{
+ const loader=document.getElementById('startup')
+ const logo=document.querySelector('header .mark svg').cloneNode(true)
+ logo.setAttribute('aria-hidden','true')
+ loader.prepend(logo)
+ let zh=false
+ try{zh=localStorage.getItem('italki-ui-language')==='zh-CN'}catch{}
+ const label=loader.querySelector('span')
+ if(zh)label.textContent='正在加载视觉素材库…'
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(!loader.isConnected)return
+  label.textContent=zh?'加载失败，请重试。':'Could not load the library.'
+  const retry=document.createElement('button')
+  retry.textContent=zh?'重新加载':'Reload'
+  retry.onclick=()=>location.reload()
+  loader.querySelector('i').remove()
+  loader.append(retry)
+ },{once:true})
+}
+</script>
 <div id="tagMenu" role="menu" popover></div><div id="languageMenu" role="menu" popover></div><main><nav></nav><aside></aside><div class="work"><div class="bar"></div><div class="strip"><div class="row"><button id="presetToggle" aria-expanded="true" aria-controls="presetCards"><b>场景预设</b></button><small class="push"></small></div><div id="presetCards" class="presets"></div></div><div class="stage"><div class="board"></div><section id="layerPanel" hidden></section></div><div class="tools"></div></div></main>
 <dialog></dialog><input type="file" hidden accept=".json" id="upload"><div id="msg" role="status"></div>
 <style>.tile svg{pointer-events:none}#history{display:flex}.board [data-i]:hover{outline:1px dashed #00a4ae;outline-offset:4px}#history button{padding:8px}nav button{padding:10px 0}button.dot{padding:0}aside{scrollbar-width:thin}@media(max-width:800px){nav{flex-wrap:wrap}nav button{width:19%;min-width:0;flex-grow:1;padding:5px 0;gap:2px}.stage{height:29vh}}@media(min-width:801px) and (max-height:760px){.strip{padding:9px 16px}.presets{margin-top:6px}.preset svg{height:48px}.bar{min-height:46px;padding:6px 14px}.tools{padding:5px}}</style>
@@ -2653,6 +2685,7 @@ request.onsuccess=()=>{db=request.result;let read=db.transaction('media').object
 }catch{}
 
 render()
+$('#startup').remove()
 try{if(!localStorage.getItem(tourKey))startTour()}catch{}
 
 function readMedia(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
