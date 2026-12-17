@@ -360,8 +360,6 @@ dialog .pickerClose svg{width:20px;height:20px}
 .board.centerX::before,.board.centerY::after{content:"";position:absolute;pointer-events:none;background:#00a4ae;z-index:1}
 .board.centerX::before{left:50%;width:1px;height:var(--art-h)}
 .board.centerY::after{top:50%;height:1px;width:var(--art-w)}
-.photos .quickCut{width:100%;font-size:12px;margin-top:4px;padding:7px 2px;background:#f2f3f5;border-radius:7px}
-.photos .quickCut:hover{background:#e7e7eb}
 .work .strip{padding:6px 18px 9px;border-bottom:1px solid var(--line)}
 #presetToggle{padding:5px 2px;gap:6px;font-size:13px}
 #presetToggle .ico{width:15px;height:15px}
@@ -372,13 +370,15 @@ dialog .pickerClose svg{width:20px;height:20px}
 #presetCards .preset svg{height:52px}
 .work .strip:has(#presetCards[hidden]){padding-block:3px}
 .photos>div{position:relative;min-width:0}
-.photos .remove{position:absolute;top:5px;right:5px;padding:5px;width:28px;height:28px;color:#292931;background:white;border-radius:8px;box-shadow:0 1px 5px #15162026;border:1px solid #0001}
+.photos :is(.remove,.quickCut){position:absolute;top:5px;right:5px;padding:5px;width:28px;height:28px;color:#292931;background:white;border-radius:8px;box-shadow:0 1px 5px #15162026;border:1px solid #0001}
+.photos .remove + .quickCut{right:38px}
+.photos .quickCut:hover{background:var(--neutral-bg-subtle);color:var(--brand-primary)}
+.photos .quickCut .ico{width:16px;height:16px}
 .photos .remove:hover{background:#fff1ef;color:#bb302a}
 .remove .ico{width:16px;height:16px}
 .photoBack{position:sticky;top:0;background:white;z-index:1;padding-bottom:8px}
 .photoBack button{gap:6px;font-weight:600;padding:6px 8px 6px 0}
 .photos .shot:hover{border-color:var(--neutral-text-secondary)}
-.photos .quickCut{white-space:normal;line-height:1.3}
 .photos .remove .ico,.files .remove .ico{width:16px;height:16px}
 .photos .photoCard{min-width:0}
 @media(min-width:801px){
@@ -520,8 +520,8 @@ body #msg{position:fixed;inset:auto 0 22px;margin:auto;width:max-content;max-wid
 }
 
 @media (hover:hover) and (pointer:fine){
- .photoCard .remove{opacity:0;pointer-events:none}
- .photoCard .shot:hover + .remove,.photoCard .remove:is(:hover,:focus-visible){opacity:1;pointer-events:auto}
+ .photoCard :is(.remove,.quickCut){opacity:0;pointer-events:none}
+ .photoCard:hover :is(.remove,.quickCut),.photoCard :is(.remove,.quickCut):focus-visible{opacity:1;pointer-events:auto}
 }
 </style>
 <script>
@@ -2092,9 +2092,10 @@ function cutAsset(i){
  }else place(i)
  cutPhoto()
 }
+const cutIcon='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L14 7L17 10L6 21Z M11 10L14 13 M6 3V7M4 5H8 M19 2V6M17 4H21 M19 15V19M17 17H21"/></svg>'
 function photoCard(a,i){
  const preview='<img alt="'+esc(a.name)+'" src="'+a.src+'">'
- const cut=a.tag===3?'':btn('一键抠图','cutAsset('+i+')','quickCut',-1,'一键抠图',{disabled:cutting})
+ const cut=a.tag===3?'':btn('一键抠图','cutAsset('+i+')','quickCut',-1,cutIcon,{disabled:cutting})
  return '<div class="photoCard">'+btn('添加到画布','place('+i+')','shot',-1,preview)+(i<0?"":removeAssetButton(i))+cut+'</div>'
 }
 function photoPanel(){
