@@ -851,7 +851,7 @@ const translations={
 '视觉素材库':'Visual Library','我的素材':'My assets','项目':'Project','导出':'Export','本地草稿':'Local draft','场景预设':'Scene presets','选择后可继续搭配':'Pick a scene to customize','已保存到本机':'Saved locally','草稿过大，请下载项目':'Draft too large. Download your project.',
 '草稿超出浏览器自动保存容量。请从「项目」下载 JSON，保留当前更改。':'This draft is too large to save locally. Download the JSON file from Project to keep your changes.',
 '服装配色':'Outfit palettes','色块依次为上衣、下装、鞋。':'Colors show the top, bottoms and shoes.',
-'角色':'People','发型':'Hair','面部':'Face','饰品':'Extras','穿搭动作':'Outfit & pose','设备':'Devices','学习':'Study','小物':'Props','对话':'Chat','图层':'Layers','添加角色':'Add person','先添加一位角色。':'Add a character to get started.','肤色':'Skin tone','起始造型':'Starter characters','全部':'All','女性':'Female','男性':'Male',
+'角色':'People','发型':'Hair','面部':'Face','饰品':'Extras','穿搭动作':'Outfit & pose','设备':'Devices','学习':'Study','小物':'Props','气泡':'Bubbles','图层':'Layers','添加角色':'Add person','先添加一位角色。':'Add a character to get started.','肤色':'Skin tone','起始造型':'Starter characters','全部':'All','女性':'Female','男性':'Male',
 '起始造型会替换当前角色。只改一个部件，请从左侧分类选择。':'Choosing a starter replaces the current character. Use the categories to change individual features.','选择站姿、坐姿或半身':'Choose a pose','发色':'Hair color','头部朝向':'Head direction','正面':'Front','向右侧':'Facing right','向左侧':'Facing left','嘴型':'Mouth','留白':'None','单线笑弧':'Line smile','白色笑嘴':'White smile','按品牌规范省略眼睛和鼻子。切换到笑嘴会移除遮住嘴的胡须。':'Brand characters omit eyes and noses. Adding a smile removes the beard.',
 '面部配饰':'Accessories','无':'None','圆眼镜':'Glasses','耳钉':'Studs','耳环':'Hoops','耳机':'Headphones','胡须':'Beard','眼镜和胡须默认省略嘴。耳机在双耳两侧，发色与发型独立保留。':'Glasses and beards hide the mouth by default. Headphones preserve your hairstyle and hair color.',
 '姿势与穿搭':'Pose and outfit','桌前半身':'At a desk','站姿':'Standing','坐姿':'Seated','肩袖、手势与衣身成套切换，配套设备会同步更新。坐姿自带桌椅。':'Each pose includes matching sleeves, hands and equipment. Seated poses include a desk and seat.','左右翻转':'Flip horizontally','替换角色设备':'Change device','侧向电脑':'Side laptop','移除':'Remove','这里只显示与当前手势和遮挡匹配的选项。独立设备可自由移动。':'These devices fit the current pose. Separate devices can be moved freely.',
@@ -1683,7 +1683,7 @@ function historyGo(back){let a=back?past:future;if(!a.length)return;revision++;c
 const icons=["user", "comb", "smile", "headphones", "shirt", "monitor", "book-open", "coffee", "message-circle", "layers", "undo-2", "redo-2", "download", "plus", "trash", "arrow-left-right", "copy", "arrow-up", "arrow-down", "layout-grid", "paintbrush"]
 const icon=i=>toolIcon(icons[i]),ib=(t,a,i)=>btn(t,a,'',i,''),mini=(v,a)=>'<svg viewBox="'+v+'">'+a+'</svg>',grid=a=>'<div class="grid">'+a.join('')+'</div>',tile=(t,svg,act,on)=>btn(t,act,'tile '+(on?'on':''),-1,svg+tr(t)),seg=(arr,sel,act)=>'<div class="segment">'+arr.map((v,j)=>btn(v,act+'('+j+')',sel===j?'on':'')).join('')+'</div>',heading=t=>'<h3>'+tr(t)+'</h3>',hint=t=>'<p class="muted">'+tr(t)+'</p>',dots=(key,arr,val)=>'<div class="opts">'+arr.map((c,i)=>'<button data-tip="'+paperLabel(c)+'" aria-label="'+paperLabel(c)+'" style="background:'+c+'" class="dot '+(val===c?'on':'')+'" onclick="color(\''+key+'\','+i+')"></button>').join('')+'</div>'
 translations['肤色与发型']='Skin & Hair'
-const tabs=['角色','肤色与发型','面部','饰品','穿搭动作','设备','学习','小物','对话','图层','功能图标','品牌涂鸦']
+const tabs=['角色','肤色与发型','面部','饰品','穿搭动作','设备','学习','小物','气泡','图层','功能图标','品牌涂鸦']
 let lastPerson
 function selectTab(i){
  if(tab===12&&i!==12)photoScroll=$('aside').scrollTop
