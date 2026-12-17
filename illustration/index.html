@@ -932,7 +932,10 @@ case 8:
 case 9:break
 case 10:back=path('M8-16Q30-35 40-8Q42 4 53 9Q26 18 21-7Z',c);front=part;break
 default:front=part}
-const shade=skin.indexOf(s)>1?W:K,earColor=outfit(o)===2||outfit(o)===4?T:z,light=earColor===T?'#36CECE':earColor===Y?'#FFDC66':'#636374'
+// Match the starter's headset even when a scene supplies a different outfit.
+const gearScheme=outfit(a===4?starts.find(v=>v.h===h&&v.acc===4)||o:o)
+const earColor=[2,4].includes(gearScheme)?T:[0,3,6,7].includes(gearScheme)?K:Y
+const shade=skin.indexOf(s)>1?W:K,light=earColor===T?'#36CECE':earColor===Y?'#FFDC66':'#636374'
 const smile=['',line('M-6 15Q0 20 6 15',shade,1.8),path('M-7 13Q0 17 6 11Q4 24-7 13',W)][f]
 const side=v!==0,dir=v===2?-1:1,near=side?-19:-27
 const partLayer=(name,art)=>'<g data-part="'+name+'">'+art+'</g>'
@@ -987,9 +990,9 @@ if(a===3)accessory=side?line('M-31 16a10 10 0 1 0 20 0a10 10 0 1 0-20 0',K,1.8):
 if(a===4){
  ear=''
  if(side){
- const cup=(x,rx)=>group(circ(0,0,11,earColor)+circ(0,0,6.2,light),x,4,rx,1)
- far=cup(25,.64)
- accessory=line('M-23 4C-24-13-15-29 2-29',earColor,5)+cup(-23,.9)
+ // One unbroken headband. The fringe covers its far half.
+ far=group(circ(0,0,11.8,earColor),23,3,.7,1)
+ accessory=circ(-20.5,3,12.4,earColor)+circ(-20.5,3,7.1,light)
  }else{
  const cup=x=>circ(x,4,10.5,earColor)+circ(x,4,5.8,light)
  accessory=line('M-27 4V-6C-27-46 27-46 27-6V4',earColor,5)+cup(-27)+cup(27)
@@ -1053,6 +1056,17 @@ if(h>=13){
 }
 if(h===8&&a===1)front=path('M-29 0C-29-16-16-29 0-29S29-16 29 0Q15-6 9-18Q-5-7-29 0Z',c)
 if((h===3||h===25)&&a===1&&!side)front=group(front,0,-6)
+if(a===4)ear=''
+if(a===4&&side&&far&&h!==41){
+ const clip='fringe'+(++serial)
+ const fringe='M-17 12V-9C-16-20-7-30 5-32H43V12Z'
+ const band=path('M-25 4C-25-19-16-30 0-30C16-30 26-16 26 4H23C23-12 14-23 2-23C-9-23-16-12-16 4Z',earColor)
+ // Keep the continuation behind the face even for hairstyles with a high hairline.
+ const sideClip='band'+serial
+ far=band+far
+ const hairId='hairArt'+serial
+ front='<g id="'+hairId+'">'+front+'</g><defs><clipPath id="'+clip+'">'+path(fringe,K)+'</clipPath><clipPath id="'+sideClip+'">'+rect(-40,-45,44,55,K)+'</clipPath></defs><g clip-path="url(#'+sideClip+')">'+band+'</g><g clip-path="url(#'+clip+')"><use href="#'+hairId+'"/></g>'
+}
 const hoop=a===3?accessory:''
 if(hoop)accessory=''
 let smileArt=a>=5||h===42&&a===1?'':group(smile,side?7:0,a===1?3:0)
@@ -2517,8 +2531,56 @@ function changeCrop(el,key){
  dirty=true;canvas();save()
 }
 
+// Independent library entries keep persisted illustration layer IDs stable.
+const learningSpots=(()=>{
+ const red='#FF4338',gold='#FFC400',teal='#00B3BD',green='#0DE298',white='#FFFFFF',ink='#313140'
+ const shape=(d,fill)=>'<path fill="'+fill+'" d="'+d+'"/>'
+ const pen=(d,color=white,w=5)=>'<path fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/>'
+ const disk=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const entry=(cn,en,tags,art)=>[cn,en,'<g transform="translate(-36 -36)">'+art+'</g>',tags]
+ return [
+ entry('分级阅读','Guided reading','书本 教材 教育 reading book textbook',
+  shape('M1 16Q1 10 7 10H16Q27 10 34 17V65Q26 59 16 59H6Q1 59 1 54Z',teal)+
+  shape('M38 17Q45 10 56 10H65Q71 10 71 16V54Q71 59 66 59H56Q46 59 38 65Z',green)+
+  pen('M10 26Q18 25 25 29M10 38Q18 37 25 41M47 41Q54 37 62 38',white,4.5)+
+  shape('M48 8Q48 5 51 5H61V30L54.5 25L48 30Z',gold)),
+ entry('发音练习','Pronunciation','语音 语言 声音 音标 朗读 pronunciation speaking audio phonics',
+  shape('M2 30Q2 24 8 24H17L33 10Q40 4 40 14V58Q40 68 33 62L17 48H8Q2 48 2 42Z',gold)+
+  pen('M50 24Q60 36 50 48M60 14Q78 36 60 58',red,6)),
+ entry('课程毕业','Graduation','学士帽 毕业帽 教育 学业 degree school education',
+  shape('M13 37L34 47Q36 48 38 47L59 37V50Q59 57 48 61Q36 65 24 61Q13 57 13 50Z',teal)+
+  shape('M3 21L32 7Q36 5 40 7L69 21Q75 24 69 27L39 42Q36 43.5 33 42L3 27Q-3 24 3 21Z',green)+
+  pen('M36 24L66 26V49',gold,4.5)+shape('M62 47Q66 40 70 47L72 57Q72 60 69 60H63Q60 60 60 57Z',gold)),
+ entry('单词本','Vocabulary','词典 字典 背单词 字母 语言 英语 vocabulary dictionary words',
+  shape('M19 4H54Q65 4 65 15V58Q65 68 55 68H18Q6 68 6 56V17Q6 4 19 4Z',red)+
+  shape('M18 51H65V59H18A4 4 0 0 1 18 51Z',white)+
+  shape('M43 55H55V71L49 67L43 71Z',gold)+
+  pen('M15 39L24 15H26L35 39M19 31H31M56 25V39M56 32A7 7 0 1 0 42 32A7 7 0 1 0 56 32',white,4.3)),
+ entry('语言交换','Language exchange','对话 交流 口语 语伴 双语 conversation chat language exchange',
+  shape('M2 22Q2 5 19 5H34Q49 5 49 20V24H37Q20 24 20 42H17L2 53Z',green)+
+  shape('M24 43Q24 28 39 28H55Q70 28 70 43V68L56 59H39Q24 59 24 44Z',teal)+
+  pen('M12 16H33M28 11L33 16L28 21M60 44H39M44 39L39 44L44 49',white,4)),
+ entry('写作练习','Writing practice','书写 作文 笔记 书法 pencil essay notes writing',
+  shape('M4 19Q4 6 17 6H46Q52 6 55 10L22 40L17 61L40 55L58 37V55Q58 67 46 67H4Z',teal)+
+  pen('M14 19H31M14 30H21',white,4.5)+
+  shape('M29 42L56 15L65 24L38 50L24 54Z',gold)+
+  shape('M59 12L62 9Q65 6 68 9L71 12Q73 15 70 18L68 21Z',ink)),
+ entry('听力训练','Listening skills','耳机 听写 听力 音频 dictation audio listening',
+  pen('M8 41V32A28 28 0 0 1 64 32V41',teal,6)+
+  shape('M2 41Q2 31 13 31Q19 31 19 38V56Q19 63 13 63Q2 63 2 52ZM70 41Q70 31 59 31Q53 31 53 38V56Q53 63 59 63Q70 63 70 52Z',green)+
+  pen('M27 39V51M36 29V61M45 35V55',gold,5)),
+ entry('学习目标','Study goals','靶心 计划 进度 目标 target goals progress',
+  disk(32,40,31,red)+disk(32,40,21,white)+disk(32,40,12,red)+
+  pen('M32 40L59 13',gold,6)+shape('M48 21V13L61 0V11H72L59 24H51Z',gold)),
+ entry('语言证书','Language certificate','结业 证书 考试 认证 教育 diploma exam certificate',
+  shape('M2 17Q2 6 13 6H59Q70 6 70 17V46Q70 54 62 56L60 56A16 16 0 1 0 38 56H13Q2 57 2 46Z',gold)+pen('M17 20H54M17 32H32M17 43H25',white,4.5)+
+  shape('M39 58Q49 64 59 58V71L49 65L39 71Z',red)+disk(49,44,12,red)+pen('M44 44L48 48L55 40',white,3.8))
+ ]
+})()
+
 terms('小插图|小插图库|搜索小插图|无匹配结果|导出小插图|导入截图|商店预览|标题|下一张|上一张|移除此页|下载本页|新建一页|导出整组','Spots|Spot illustrations|Search illustrations|No matches|Export illustration|Import screenshots|Store preview|Headline|Next slide|Previous slide|Remove slide|Add slide placeholder|Add slide|Export set')
-let spotMode=false,spotIndex=0,spotSize=512,spotPaper=1,spotQuery=''
+const spotsBuiltIn=firstProp-firstSymbol-doodleThemes.length*7
+let spotMode=false,spotIndex=spotsBuiltIn,spotSize=512,spotPaper=1,spotQuery=''
 const spots=document.createElement('section')
 spots.id='spots'
 document.body.append(spots)
@@ -2527,20 +2589,23 @@ function setSpotMode(on){
  document.body.classList.toggle('spotMode',on)
  if(on&&playState!=='idle')stopScene()
 }
+const spotLibrary=[...catalog.slice(0,spotsBuiltIn),...learningSpots]
+const spotOrder=[...learningSpots.map((_,i)=>spotsBuiltIn+i),...range(0,spotsBuiltIn-1)]
+const spotTitle=i=>localize(spotLibrary[i][1],spotLibrary[i][0])
+const spotDrawing=i=>i<spotsBuiltIn?prop(firstSymbol+i):spotLibrary[i][2]
 function spotArt(){
  const bg=papers[spotPaper]
- return (bg?rect(-48,-48,96,96,bg):'')+prop(firstSymbol+spotIndex)
+ return (bg?rect(-48,-48,96,96,bg):'')+spotDrawing(spotIndex)
 }
 function spotGrid(){
- const ids=range(0,firstSymbolCount-1).filter(i=>catalog[i].slice(0,2).join(' ').toLowerCase().includes(spotQuery.trim().toLowerCase()))
- $('#spotList').innerHTML=ids.map(i=>tile(items[firstSymbol+i],mini('-46 -46 92 92',prop(firstSymbol+i)),'selectSpot('+i+')',i===spotIndex)).join('')||hint('无匹配结果')
+ const ids=spotOrder.filter(i=>[spotLibrary[i][0],spotLibrary[i][1],spotLibrary[i][3]].join(' ').toLowerCase().includes(spotQuery.trim().toLowerCase()))
+ $('#spotList').innerHTML=ids.map(i=>tile(spotTitle(i),mini('-46 -46 92 92',spotDrawing(i)),'selectSpot('+i+')',i===spotIndex)).join('')||hint('无匹配结果')
 }
-const firstSymbolCount=firstProp-firstSymbol-doodleThemes.length*7
 function selectSpot(i){
  spotIndex=i
  spotGrid()
  $('#spotArt').innerHTML=mini('-48 -48 96 96',spotArt())
- $('#spotName').textContent=tr(items[firstSymbol+i])
+ $('#spotName').textContent=tr(spotTitle(i))
 }
 function renderSpots(){
  const scroll=$('#spotList')?.scrollTop||0
@@ -2549,7 +2614,7 @@ function renderSpots(){
  $('#spotList').scrollTop=scroll
 }
 function exportSpots(){
- dialog('导出小插图',hint(tr(items[firstSymbol+spotIndex]))+btn('SVG',"saveSpot('svg')",'edge')+btn('PNG · '+spotSize+' × '+spotSize,"saveSpot('png')",'primary')+copyActions())
+ dialog('导出小插图',hint(spotTitle(spotIndex))+btn('SVG',"saveSpot('svg')",'edge')+btn('PNG · '+spotSize+' × '+spotSize,"saveSpot('png')",'primary')+copyActions())
 }
 async function imageBlob(source,png=true){
  const file=new Blob([source],{type:'image/svg+xml;charset=utf-8'})
@@ -2567,7 +2632,7 @@ function spotSource(){
 }
 async function saveSpot(type){
  const source=spotSource()
- download(await imageBlob(source,type==='png'),type,'italki-'+catalog[spotIndex][1].replace(/\W+/g,'-').toLowerCase())
+ download(await imageBlob(source,type==='png'),type,'italki-'+spotLibrary[spotIndex][1].replace(/\W+/g,'-').toLowerCase())
 }
 // A self-contained screenshot set. Only uploaded UI appears inside the device.
 const storePages=[]
