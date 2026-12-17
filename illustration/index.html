@@ -3011,15 +3011,13 @@ function greetingPattern(d,ink,spacing){
  const paths=greetingPaths.map(path=>'<path d="'+path+'"/>').join('')
  return '<g pointer-events="none" fill="'+ink+'" transform="translate('+x+' '+y+') scale('+scale+')">'+paths+'</g>'
 }
-// Each greeting includes the small counters inside its letter shapes.
-const greetingGlyphs=[[0,2,284.5,288.5,.5],[2,4,189,254.5,.44],[4,6,130.5,382.5,.43],[6,8,336.5,222.5,.55]]
 const patternPools=[
  [0,1,2,3,4,5,6,21,24],
  [7,8,9,10,11,12,13,23],
  [14,15,16,17,18,19,20],
  [21,22,23,24,25,26,27],
  null,
- range(0,27).concat(greetingGlyphs.map((_,i)=>28+i))
+ range(0,27)
 ]
 // Filled outlines need centerlines so the pen stays constant across tile sizes.
 const patternPaths={
@@ -3037,10 +3035,6 @@ const patternPaths={
  26:'M-21 6Q-9-7 2 3Q10-8 21-2'
 }
 function patternGlyph(i,size,ink){
- if(i>=28){
-  const [from,to,x,y,k]=greetingGlyphs[i-28]
-  return group(greetingPaths.slice(from,to).map(d=>path(d,ink)).join(''),-x*k,-y*k,k)
- }
  const pen=2.25/size
  if(patternPaths[i])return line(patternPaths[i],ink,pen)
  const art=prop(firstSymbol+29+i)
