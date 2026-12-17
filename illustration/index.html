@@ -279,15 +279,28 @@ body header button.mark{padding:0;height:auto;background:none;flex-shrink:0}
 @media(max-width:365px){body header button.mark{display:flex;grid-row:2;grid-column:1}body header #modes{grid-column:2/-2}body header #modes button{font-size:11px;padding:0 4px}}
 dialog .row button.pickerClose{margin:0 0 0 auto;flex:none;width:32px;height:32px;padding:6px;color:var(--neutral-text-secondary)}
 dialog .pickerClose svg{width:20px;height:20px}
-#sizeMenu{position:fixed;inset:auto;margin:0;padding:16px;width:min(292px,calc(100vw - 16px));background:white;color:var(--neutral-text-primary);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 36px #11121320}
-#sizeMenu h2{font-size:15px}
+/* UX catalog light tokens, scoped for the standalone editor. */
+#sizeMenu{
+ --ui-color-card:#fff;--ui-color-page:#f5f6f9;--ui-color-hover:#ebedf1;
+ --ui-color-title:#313140;--ui-color-text:#515164;--ui-color-secondary:#767687;--ui-color-border:#e5e8ed;
+ --ui-color-primary:var(--r);--ui-color-primary-hover:#d3382f;--ui-color-primary-surface:#fff1f1;--ui-color-on-primary:#fff;
+ position:fixed;inset:auto;margin:0;padding:16px;width:min(292px,calc(100vw - 16px));
+ background:var(--ui-color-card);color:var(--ui-color-title);border:1px solid var(--ui-color-border);border-radius:16px;
+ box-shadow:0 8px 36px color-mix(in srgb,var(--ui-color-title) 12%,transparent)
+}
+#sizeMenu h2{font-size:15px;color:var(--ui-color-title)}
 .sizeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}
-.sizeGrid button{flex-direction:column;background:var(--neutral-bg-subtle);font-size:13px}
-.sizeGrid [aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--neutral-text-primary)}
-#sizeMenu small{color:var(--neutral-text-secondary);font-size:11px;font-weight:400}
-#sizeMenu label{flex:1;min-width:0;font-size:12px}
-#sizeMenu input{display:block;margin-top:6px;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
-#sizeMenu .wide{background:var(--neutral-text-primary);color:white;margin-top:14px}
+.sizeGrid button{flex-direction:column;background:var(--ui-color-page);color:var(--ui-color-title);font-size:13px}
+.sizeGrid button:hover{background:var(--ui-color-hover)}
+.sizeGrid button[aria-pressed=true]{background:var(--ui-color-primary-surface);box-shadow:inset 0 0 0 1.5px var(--ui-color-primary)}
+#sizeMenu small{color:var(--ui-color-text);font-size:11px;font-weight:400}
+#sizeMenu label{flex:1;min-width:0;font-size:12px;color:var(--ui-color-text)}
+#sizeMenu input{display:block;margin-top:6px;width:100%;border:1px solid var(--ui-color-border);border-radius:8px;padding:8px;font-size:14px;color:var(--ui-color-title);background:var(--ui-color-card)}
+#sizeMenu input:hover{border-color:var(--ui-color-secondary)}
+#sizeMenu input:focus{border-color:var(--ui-color-title);outline:none}
+#sizeMenu button:focus-visible{outline-color:var(--ui-color-title)}
+#sizeMenu .wide{background:var(--ui-color-primary);color:var(--ui-color-on-primary);margin-top:14px}
+#sizeMenu .wide:hover,#sizeMenu .wide:active{background:var(--ui-color-primary-hover)}
 .bar #sizeButton{font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:1120px){.bar .play span,.bar .paperButton span:not(.paperChip){display:none}}
 @media(max-width:600px){.bar{flex-wrap:wrap}.bar #sizeButton{font-size:11px}}
